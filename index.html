@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Truss Studio</title>
+<meta name="description" content="Solve 2D truss structures in your browser: displacements, bar stresses and support reactions, computed by a Python direct stiffness solver.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededea);--mute:light-dark(#62625d,#a3a39d);--rule:light-dark(#d8d8d4,#383836);--plane:light-dark(#f0f0ed,#232322);--ten:light-dark(#1d5fae,#62a0ea);--com:light-dark(#d2361f,#f26a50);--sel:#ffe600}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.hero{padding-block:clamp(40px,7vw,88px) 0;text-align:center}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.03em;font-weight:600;margin:0}
+.lede{max-width:40em;margin:18px auto 0;font-size:19px;color:var(--mute)}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:32px;background:var(--ink);color:var(--bg);font-weight:600;font-size:18px;text-decoration:none;padding:16px 28px;box-shadow:5px 5px 0 var(--sel);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--sel)}
+.cta:focus-visible{outline:3px solid var(--sel);outline-offset:4px}
+.cta svg{width:20px;height:20px}
+.small{font-size:14px;color:var(--mute);margin-top:14px}
+.drawing{margin:44px auto 0;max-width:980px}
+.drawing svg{display:block;width:100%;height:auto}
+.drawing text{font:13px "Hanken Grotesk",sans-serif;fill:var(--mute)}
+.steps{border-top:1px solid var(--rule);margin-top:24px;padding-block:44px 56px}
+.steps .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.steps h2{font-size:21px;letter-spacing:-.01em;margin:0 0 8px;font-weight:600}
+.steps p{margin:0;color:var(--mute)}
+.steps code{font:14px "IBM Plex Mono",monospace;background:var(--plane);padding:1px 5px}
+footer{border-top:1px solid var(--rule);padding-block:22px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:inherit}
+@media(max-width:760px){.steps .wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(prefers-reduced-motion:reduce){.cta{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <section class="band hero"><div class="wrap">
+    <h1>Truss Studio</h1>
+    <p class="lede">Describe a 2D truss: its joints, bars, supports and loads. Truss Studio computes how every joint moves, which bars are stretched or squeezed, and how hard the supports push back.</p>
+    <a class="cta" href="web/">Open Truss Studio
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+    <p class="small">Runs in your browser. The first visit downloads Python, about 10 MB.</p>
+    <div class="drawing" aria-hidden="true">
+      <svg viewBox="0 0 980 300">
+        <g stroke="var(--rule)" stroke-dasharray="4 4" stroke-width="1" fill="none">
+          <path d="M90 230 H890 M250 110 H730 M90 230 L250 110 L410 230 L570 110 L730 230 L890 230 M250 110 V230 M410 230 L410 110 M570 110 V230 M730 110 V230 M410 110 H570"/>
+        </g>
+        <g stroke-linecap="round" fill="none">
+          <path d="M90 230 L250 245 L410 252 L570 252 L730 245 L890 230" stroke="var(--ten)" stroke-width="6"/>
+          <path d="M90 230 L250 124 L410 131 L570 131 L730 124 L890 230" stroke="var(--com)" stroke-width="5"/>
+          <path d="M250 124 L250 245 M570 131 L570 252 M730 124 L730 245" stroke="var(--ten)" stroke-width="3" stroke-opacity=".55"/>
+          <path d="M250 124 L410 252 M410 131 L410 252 M570 131 L730 245" stroke="var(--com)" stroke-width="3" stroke-opacity=".55"/>
+          <path d="M410 131 L570 252" stroke="var(--ten)" stroke-width="3" stroke-opacity=".55"/>
+        </g>
+        <path d="M410 131 L570 131" stroke="var(--sel)" stroke-width="16" stroke-linecap="round"/>
+        <path d="M410 131 L570 131" stroke="var(--com)" stroke-width="5" stroke-linecap="round"/>
+        <g fill="var(--bg)" stroke="var(--ink)" stroke-width="2">
+          <circle cx="90" cy="230" r="6"/><circle cx="250" cy="245" r="6"/><circle cx="410" cy="252" r="6"/><circle cx="570" cy="252" r="6"/><circle cx="730" cy="245" r="6"/><circle cx="890" cy="230" r="6"/>
+          <circle cx="250" cy="124" r="6"/><circle cx="410" cy="131" r="6"/><circle cx="570" cy="131" r="6"/><circle cx="730" cy="124" r="6"/>
+        </g>
+        <g stroke="var(--ink)" stroke-width="1.5" fill="var(--bg)">
+          <path d="M90 236 L78 256 L102 256 Z"/><path d="M70 256 H110"/>
+          <path d="M890 236 L878 254 L902 254 Z"/><circle cx="884" cy="259" r="4.5"/><circle cx="896" cy="259" r="4.5"/><path d="M870 266 H910"/>
+        </g>
+        <g stroke="var(--ink)" stroke-width="2" fill="var(--ink)">
+          <path d="M250 50 V108" fill="none"/><path d="M250 117 L244 104 L256 104 Z"/>
+          <path d="M410 50 V115" fill="none"/><path d="M410 124 L404 111 L416 111 Z"/>
+          <path d="M570 50 V115" fill="none"/><path d="M570 124 L564 111 L576 111 Z"/>
+          <path d="M730 50 V108" fill="none"/><path d="M730 117 L724 104 L736 104 Z"/>
+        </g>
+        <text x="490" y="114" text-anchor="middle">compression</text>
+        <text x="490" y="282" text-anchor="middle">tension</text>
+      </svg>
+    </div>
+  </div></section>
+
+  <section class="band steps"><div class="wrap">
+    <div><h2>Describe the structure</h2><p>Type nodes, supports, loads and bars in a short text format, or start from a bridge, roof or cantilever example. Drag any node to reshape it.</p></div>
+    <div><h2>Solve with the stiffness method</h2><p>A Python solver assembles the global stiffness matrix, applies the supports and solves <code>K·u = F</code> by Cholesky decomposition, live as you edit.</p></div>
+    <div><h2>Read the results</h2><p>See the deformed shape, tension and compression in colour, each bar's stress and force, and the reactions at every support. Download the full report.</p></div>
+  </div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Truss Studio, by Abubakar-Sadiq Saidu</span>
+  <a href="https://github.com/sadiqsaidu/Mechanics">Source code on GitHub</a>
+</div></footer>
+</body>
+</html>

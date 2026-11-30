@@ -30,7 +30,7 @@ python3 -m http.server
 
 Then open http://localhost:8000/web/. It needs to be served over HTTP, not opened
 as a file. To publish it, enable GitHub Pages for the repository (Settings → Pages →
-deploy from branch, root folder) and open `/web/` on the Pages address.
+deploy from branch, root folder) and open the Pages address: the homepage links to the app.
 
 | File | Contents |
 |---|---|

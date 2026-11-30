@@ -84,3 +84,4 @@ tbody tr.on{background:var(--selrow)}
 code{font:13px "IBM Plex Mono",monospace}
 @media(max-width:1000px){.work .wrap{grid-template-columns:minmax(0,1fr)}.stage{border-right:0;padding-right:0}.side{padding-left:0;border-top:1px solid var(--rule)}.results .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.fig{min-height:380px}.legend{margin-left:0}.fig{min-height:0}.fig>svg{position:relative;display:block;height:340px}.inspect{position:static;margin-top:8px;box-shadow:none}.presets{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.presets button:last-child{grid-column:span 2}.hint{display:none}.hide-s{display:none}.sbar{width:70px}table{font-size:13px}th,td{padding:6px 4px}.presets button{padding:10px 12px}}
+h1 a{color:inherit;text-decoration:none}
