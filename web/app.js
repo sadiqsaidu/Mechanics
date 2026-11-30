@@ -5,9 +5,39 @@ const $ = id => document.getElementById(id);
 const num = (v, d = 1) => (Math.abs(v) < 1e-12 ? 0 : v).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
 
 const EXAMPLES = [
-  ['Book example', 'truss.txt'], ['Warren bridge', 'warren.txt'], ['Baltimore', 'baltimore.txt'],
+  ['Example', 'truss.txt'], ['Warren bridge', 'warren.txt'], ['Baltimore', 'baltimore.txt'],
   ['Howe roof', 'howe_roof.txt'], ['Cantilever', 'cantilever.txt'],
 ];
+// The last tab holds the visitor's own structure, saved in their browser
+const CUSTOM_KEY = 'truss-studio-custom';
+const CUSTOM_TEMPLATE = `# Your structure. It solves as you type
+# and is saved in this browser.
+#
+# nodes: id: (x, y) (supports)
+#   supports: xy = pin, x or y = roller,
+#   () = free
+# loads: node -> (Fx, Fy)
+# bars:  id: (start -> end) area E
+# Keep units consistent. The examples
+# use cm, N and N/cm2.
+
+nodes
+1: (0.0, 0.0) (xy)
+2: (300.0, 0.0) (y)
+3: (150.0, 200.0) ()
+
+loads
+3 -> (0.0, -1000.0)
+
+bars
+1: (1 -> 2) 10 20000000
+2: (1 -> 3) 10 20000000
+3: (2 -> 3) 10 20000000
+`;
+const CUSTOM = EXAMPLES.length;
+const readCustom = () => { try { return localStorage.getItem(CUSTOM_KEY) || CUSTOM_TEMPLATE; } catch { return CUSTOM_TEMPLATE; } };
+const saveCustom = text => { try { localStorage.setItem(CUSTOM_KEY, text); } catch {} };
+
 const PY_FILES = [['../geometry.py', 'geometry.py'], ['../structure.py', 'structure.py'], ['../output.py', 'output.py'], ['bridge.py', 'bridge.py']];
 
 const S = {py: null, example: 0, examples: [], model: null, sel: null, mul: 1, anim: 1, view: null, drag: null};
@@ -190,6 +220,7 @@ function moveNode(n, clientX, clientY) {
   if (i < 0) return;
   lines[i] = `${n.id}: (${x.toFixed(1)}, ${y.toFixed(1)}) (${n.cx ? 'x' : ''}${n.cy ? 'y' : ''})`;
   src.value = lines.join('\n');
+  if (S.example === CUSTOM) saveCustom(src.value);
   run();
 }
 
@@ -219,8 +250,22 @@ $('def').addEventListener('input', e => { S.mul = +e.target.value; draw(); });
 $('orig').addEventListener('change', draw);
 $('ids').addEventListener('change', draw);
 let timer;
-src.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 150); });
-$('reset').addEventListener('click', () => load(S.example));
+src.addEventListener('input', () => {
+  if (S.example === CUSTOM) saveCustom(src.value);
+  clearTimeout(timer); timer = setTimeout(run, 150);
+});
+// On the custom tab, clearing needs a second click so work isn't lost by accident
+let armed = null;
+$('reset').addEventListener('click', () => {
+  if (S.example === CUSTOM && !armed) {
+    $('reset').textContent = 'Click again to clear';
+    armed = setTimeout(() => { armed = null; $('reset').textContent = 'Start over'; }, 3000);
+    return;
+  }
+  clearTimeout(armed); armed = null;
+  if (S.example === CUSTOM) saveCustom(CUSTOM_TEMPLATE);
+  load(S.example);
+});
 
 function download(name, content, type) {
   const a = document.createElement('a');
@@ -233,7 +278,9 @@ $('dl-txt').addEventListener('click', () => download('result.txt', S.py.export(s
 $('dl-svg').addEventListener('click', () => download('result.svg', S.py.export(src.value).svg, 'image/svg+xml'));
 
 function load(i) {
-  S.example = i; S.sel = null; src.value = S.examples[i];
+  S.example = i; S.sel = null;
+  src.value = i === CUSTOM ? readCustom() : S.examples[i];
+  $('reset').textContent = i === CUSTOM ? 'Start over' : 'Reset example';
   $('presets').querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
   run();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -243,7 +290,7 @@ function load(i) {
   S.anim = 0; requestAnimationFrame(tick);
 }
 
-$('presets').innerHTML = EXAMPLES.map(([name]) => `<button type="button" aria-pressed="false">${name}</button>`).join('');
+$('presets').innerHTML = [...EXAMPLES, ['Your structure']].map(([name]) => `<button type="button" aria-pressed="false">${name}</button>`).join('');
 $('presets').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => load(i)));
 const resizeObserver = new ResizeObserver(() => draw());
 resizeObserver.observe(svg);

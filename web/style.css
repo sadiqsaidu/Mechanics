@@ -11,7 +11,7 @@ header{padding-block:28px 18px;border-bottom:1px solid var(--rule)}
 header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:600}
 .sub{margin:6px 0 0;color:var(--mute);font-size:16px}
-.presets{display:grid;grid-template-columns:repeat(5,auto);gap:1px;background:var(--ink);border:1px solid var(--ink)}
+.presets{display:grid;grid-template-columns:repeat(6,auto);gap:1px;background:var(--ink);border:1px solid var(--ink)}
 .presets button{font:500 14px "Hanken Grotesk",sans-serif;background:var(--bg);color:var(--ink);border:0;padding:10px 16px;min-height:44px;cursor:pointer}
 .presets button:hover{background:var(--plane)}
 .presets button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -83,5 +83,5 @@ tbody tr.on{background:var(--selrow)}
 .exports button:disabled{opacity:.4;cursor:default}
 code{font:13px "IBM Plex Mono",monospace}
 @media(max-width:1000px){.work .wrap{grid-template-columns:minmax(0,1fr)}.stage{border-right:0;padding-right:0}.side{padding-left:0;border-top:1px solid var(--rule)}.results .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.fig{min-height:380px}.legend{margin-left:0}.fig{min-height:0}.fig>svg{position:relative;display:block;height:340px}.inspect{position:static;margin-top:8px;box-shadow:none}.presets{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.presets button:last-child{grid-column:span 2}.hint{display:none}.hide-s{display:none}.sbar{width:70px}table{font-size:13px}th,td{padding:6px 4px}.presets button{padding:10px 12px}}
+@media(max-width:600px){.fig{min-height:380px}.legend{margin-left:0}.fig{min-height:0}.fig>svg{position:relative;display:block;height:340px}.inspect{position:static;margin-top:8px;box-shadow:none}.presets{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.hint{display:none}.hide-s{display:none}.sbar{width:70px}table{font-size:13px}th,td{padding:6px 4px}.presets button{padding:10px 12px}}
 h1 a{color:inherit;text-decoration:none}
