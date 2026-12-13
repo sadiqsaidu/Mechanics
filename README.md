@@ -18,6 +18,21 @@ Options: `--scale`, `--disp-scale`, `--load-scale`, `--no-draw-original`.
 | `output.py` | Text report and SVG diagram |
 | `truss.py` | Command-line entry point |
 
+## Desktop app
+
+`studio.py` is the web app rebuilt with tkinter, for running without a browser.
+It has the same layout and features: example tabs and your own saved structure,
+live solving as you type, node dragging, the bar inspector, the bars and nodes
+tables, and `result.txt` / `result.svg` export. Like the web page, it leaves all
+the calculations to `structure.py` through `web/bridge.py`.
+
+```bash
+python3 studio.py
+```
+
+It needs Python with Tk (on Debian or Ubuntu: `sudo apt install python3-tk`).
+Your own structure is saved to `~/.truss_studio_custom.txt`.
+
 ## Web app
 
 `web/` is an interactive frontend that runs the same Python files in the browser
